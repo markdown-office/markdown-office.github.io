@@ -16,6 +16,18 @@ use MarkdownOffice\Documentation\Tests\Support\Site;
  * behave that way.
  */
 
+it('keeps bracketless inline names in both formats and still writes the Word TOC field', function () {
+    says(Site::GENERAL_DIRECTIVES, 'inline directives require brackets');
+    says(Site::GENERAL_DIRECTIVES, 'Word still accepts `::toc` on its own line');
+
+    $prose = 'Hello :D :p :name :name{bold}';
+    $markdown = "# Overview\n\n{$prose}\n";
+
+    expect(Document::body("::toc\n\n" . $markdown))
+        ->toContain(' TOC ', $prose)
+        ->and(Deck::slide($markdown))->toContain($prose);
+});
+
 it('says that a note has to be the last thing on the slide', function () {
     says(Site::PRESENTATION_DIRECTIVES, 'a note has to be the last thing on the slide');
 });

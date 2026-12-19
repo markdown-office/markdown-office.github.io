@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: /directives/syntax/
 title: The directive syntax
-summary: Every rule of :name, ::name and :::name — names, labels, attributes, fences, and the four things that look like directives and are not.
+summary: How to write inline, leaf and container directives, including labels, attributes and closing fences.
 section: In general
 order: 1
 ---
@@ -48,7 +48,15 @@ parses, with two attributes: `data-x` and `xml:lang`.
 
 ## Labels
 
-One pair of square brackets, and they do not nest:
+In version 0.5, **an inline label must touch the name**. For example,
+`:badge[Ready]` is a directive, while `:badge [Ready]` remains text. The parser
+accepts an empty label. If a custom directive only needs attributes, migrate
+`:icon{size=2}` to `:icon[]{size=2}`. A renderer can impose further rules.
+Presentation text styles require a nonempty label.
+
+Leaf and container labels are optional. A line containing just `::toc` still
+requests a table of contents in Word. The block parser uses this pattern for
+the optional label.
 
 ```php
 DirectiveSyntax::LABEL  // '(?:\[([^\]\[]*)\])?'
@@ -78,7 +86,8 @@ Three edge cases that catch people out:
 - **A bare value stops at whitespace, `{` or `}`.** `{expr=a=b}` is one attribute whose value is
   `a=b`.
 
-Shorthands may also be written bare after the name, and must touch the braces:
+Inline shorthands follow the label, as in `:badge[Ready].green`. A block
+directive can omit the label. Keep the shorthand tokens together.
 
 ```markdown
 ::note#lead.terse{title="x"}   parses: id=lead, class=terse, title=x
@@ -100,6 +109,12 @@ A container closes on a line of **at least as many** colons as opened it:
 
 Four colons to open, three nested, three to close the inner, four to close the outer. A `:::`
 inside does not close a `::::`.
+
+Inside a list item, count indentation from the start of the item's content.
+After `- a`, four spaces before `:::` leave two columns of indentation, so
+the fence closes the directive. Six spaces leave four columns and the line
+stays in the item. A fence inside a fenced code block or an open HTML comment
+stays literal.
 
 The opening line may also end in colons, which mean nothing — as long as something else is on the
 line, because `:::` alone is how a container closes:
@@ -129,10 +144,6 @@ literal text.
 - `status:error` — a word before the colon
 - `    :::a` — four spaces of indent, which is a code block in CommonMark
 - anything inside a fenced or indented code block
-
-The fence case is structural rather than a list: CommonMark does not look for new block starts
-inside a block that is not a container, so a `:::` inside a fence is code before this extension
-is ever consulted.
 
 ## The one thing worth knowing before you rely on it
 
