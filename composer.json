@@ -15,10 +15,10 @@
         "ext-gd": "*",
         "ext-mbstring": "*",
         "ext-zip": "*",
-        "league/commonmark": "^2.10",
+        "league/commonmark": "^2.10.15",
         "markdown-office/commonmark-generic-directives": "0.4.0",
-        "markdown-office/markdown-word": "0.5.0",
-        "markdown-office/markdown-presentation": "0.5.1"
+        "markdown-office/markdown-presentation": "0.5.1",
+        "markdown-office/markdown-word": "0.5.0"
     },
     "repositories": [
         {
@@ -53,7 +53,7 @@
         }
     ],
     "require-dev": {
-        "pestphp/pest": "^5.0"
+        "pestphp/pest": "^5.4.0"
     },
     "autoload": {
         "psr-4": {
