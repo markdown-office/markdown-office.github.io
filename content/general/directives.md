@@ -20,7 +20,8 @@ The number of colons selects the shape. All three shapes can carry attributes.
 | Container | `:::name{attrs}` … `:::` | any Markdown | `DirectiveBlock` |
 
 **With directives 0.5, inline directives require brackets.** A bare `:name` or
-`:name{bold}` stays in the text, as do `:D` and `:p`. When migrating from 0.4,
+`:name{bold}` stays in the text, as do `:D` and `:p`. With directives 0.4,
+Presentation can reject `:D` as an unknown style. When migrating from 0.4,
 put the words to style inside the brackets, as in `:style[Hello]{bold}`.
 Leaf and container labels remain optional. Word still accepts `::toc` on its own line.
 
