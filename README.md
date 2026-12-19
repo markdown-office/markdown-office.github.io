@@ -10,6 +10,15 @@ file.
 
 ## Build it
 
+Check out `markdown-word`, `markdown-presentation` and `commonmark-generic-directives`
+beside this repository. Composer uses the versions in `composer.json` to resolve
+dependencies and symlinks those directories. The commit references in `composer.lock`
+record the checkouts used during the update. Composer does not enforce those references
+for path repositories. The examples run against the code in the sibling directories.
+
+The published site follows each library’s `main` branch. Pull request builds can
+select other Word and Presentation branches in the Pages workflow.
+
 ```bash
 composer install     # the three libraries, by path, so an edit to one is an edit to the docs
 npm install          # Eleventy
