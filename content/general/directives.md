@@ -11,15 +11,19 @@ Both halves of the suite read the same syntax, and it is
 [Generic Directives](https://github.com/markdown-office/commonmark-generic-directives) — one
 `league/commonmark` extension, implemented in `markdown-office/commonmark-generic-directives`.
 
-A directive is a run of colons, a name, and optionally a label and some attributes. **The number
-of colons is the whole difference between the three shapes**, and it is what makes the syntax
-readable at a glance:
+The number of colons selects the shape. All three shapes can carry attributes.
 
 | Shape | Written | Contains | Node |
 | --- | --- | --- | --- |
 | Text | `:name[label]{attrs}` | nothing — it sits in a paragraph | `DirectiveInline` |
 | Leaf | `::name[label]{attrs}` | nothing — it is one line | `DirectiveBlock` |
 | Container | `:::name{attrs}` … `:::` | any Markdown | `DirectiveBlock` |
+
+**With directives 0.5, inline directives require brackets.** A bare `:name` or
+`:name{bold}` stays in the text, as do `:D` and `:p`. With directives 0.4,
+Presentation can reject `:D` as an unknown style. When migrating from 0.4,
+put the words to style inside the brackets, as in `:style[Hello]{bold}`.
+Leaf and container labels remain optional. Word still accepts `::toc` on its own line.
 
 There is no fourth shape. Four spaces of indent is a code block in CommonMark, not a directive,
 and `{…}` is a modifier available on all three shapes rather than a shape of its own.

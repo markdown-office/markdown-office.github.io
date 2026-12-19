@@ -55,26 +55,26 @@ jobs:
       # arrangement. The checkout of this repository therefore goes into a directory of its
       # own, and the libraries into the ones beside it.
       - name: Check out the documentation
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: documentation
 
       - name: Check out markdown-word
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: markdown-office/markdown-word
           ref: ${{ env.MARKDOWN_WORD_REF }}
           path: markdown-word
 
       - name: Check out markdown-presentation
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: markdown-office/markdown-presentation
           ref: ${{ env.MARKDOWN_PRESENTATION_REF }}
           path: markdown-presentation
 
       - name: Check out commonmark-generic-directives
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: markdown-office/commonmark-generic-directives
           ref: main
@@ -89,14 +89,14 @@ jobs:
       # manifest resolves them by directory, and `../markdown-word` means nothing in any
       # other arrangement.
       - name: Check out mdoffice
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: markdown-office/mdoffice
           ref: ${{ env.MARKDOWN_OFFICE_REF }}
           path: mdoffice
 
       - name: Set up PHP
-        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           # The version the site is built and published with.
           #
@@ -114,9 +114,9 @@ jobs:
           tools: composer:v2
 
       - name: Set up Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
           cache-dependency-path: documentation/package-lock.json
 
@@ -148,10 +148,10 @@ jobs:
       # and installing into it is refused.
       - name: Install the preview tools
         env:
-          WORDCRAFT_VERSION: '0.9.0'
-          WORDCRAFT_SHA256: '8f507802e971b16afa1b6dc565317eb30885ffb2aec2e976d3a1ddaa47c529d4'
-          DECKCRAFT_VERSION: '0.9.0'
-          DECKCRAFT_SHA256: '531b4c8cd434ca767ef21da0d44e099664af5d5d968b038bc8f927717f8fa8f1'
+          WORDCRAFT_VERSION: '0.21.0'
+          WORDCRAFT_SHA256: 'c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7'
+          DECKCRAFT_VERSION: '0.20.0'
+          DECKCRAFT_SHA256: '3ba276cb994b598aa20dfc3d32aaa39a025deeac59aeaba2c55c120b07d920c8'
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -236,7 +236,7 @@ jobs:
         run: php tools/check-readme-links.php ../markdown-word ../markdown-presentation ../mdoffice
 
       - name: Upload the site
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: documentation/_site
 
@@ -258,8 +258,8 @@ jobs:
       # create it with the workflow's own token — that needs one of an administrator's — so
       # it is enabled on the repository, and this is what says so when it is not.
       - name: Check the Pages site
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Publish
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

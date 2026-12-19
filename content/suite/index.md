@@ -79,7 +79,7 @@ library actually produced.
 
 | | PHP | Notable |
 | --- | --- | --- |
-| `commonmark-generic-directives` | `^8.2` | needs `league/commonmark ^2.10` |
+| `commonmark-generic-directives` 0.5 | `^8.2` | needs `league/commonmark ^2.10.15` |
 | `markdown-word` | `^8.2` | needs `ext-mbstring`, `ext-dom`, `ext-gd`, `ext-zip` |
 | `markdown-presentation` | `^8.2` | needs `ext-dom`, `ext-gd`, `ext-zip` — **not** `ext-mbstring` |
 
