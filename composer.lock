@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dc951beccedc83a1ca3b81a7329a0d7c",
+    "content-hash": "53e8ea4f2ceb6ba0770154969d463f19",
     "packages": [
         {
             "name": "composer/pcre",
@@ -652,18 +652,18 @@
         },
         {
             "name": "markdown-office/commonmark-generic-directives",
-            "version": "0.4.0",
+            "version": "0.5.0",
             "dist": {
                 "type": "path",
                 "url": "../commonmark-generic-directives",
-                "reference": "e9645e67c5b3346eeb47fb22ba261e297d69f113"
+                "reference": "d152b58d52817bb6df01023f37772509db88fb2b"
             },
             "require": {
-                "league/commonmark": "^2.10",
+                "league/commonmark": "^2.10.15",
                 "php": "^8.2"
             },
             "require-dev": {
-                "pestphp/pest": "^3.0 || ^4.0 || ^5.0"
+                "pestphp/pest": "^3.8.7 || ^4.7.8 || ^5.4.0"
             },
             "type": "library",
             "autoload": {
@@ -732,26 +732,26 @@
         },
         {
             "name": "markdown-office/markdown-presentation",
-            "version": "0.5.1",
+            "version": "0.6.0",
             "dist": {
                 "type": "path",
                 "url": "../markdown-presentation",
-                "reference": "10d5ad5c9b44a4b0a86f6f3b50fee61a639d2b0b"
+                "reference": "cde1080defb40333aa90c73c7d9573b1e978c13f"
             },
             "require": {
                 "cweagans/composer-patches": "^2.0",
                 "ext-dom": "*",
                 "ext-gd": "*",
                 "ext-zip": "*",
-                "league/commonmark": "^2.10",
-                "markdown-office/commonmark-generic-directives": "^0.4.0",
+                "league/commonmark": "^2.10.15",
+                "markdown-office/commonmark-generic-directives": "^0.4.0 || ^0.5.0",
                 "php": "^8.2",
                 "phpoffice/phppresentation": "~1.2.0",
-                "symfony/yaml": "^7.2 || ^8.0"
+                "symfony/yaml": "^7.4.27 || ^8.2.2"
             },
             "require-dev": {
                 "ext-simplexml": "*",
-                "pestphp/pest": "^3.0 || ^4.0 || ^5.0"
+                "pestphp/pest": "^3.8.7 || ^4.7.8 || ^5.4.0"
             },
             "suggest": {
                 "ext-imagick": "Embeds SVG. PowerPoint holds a vector only beside a raster of it, so something has to draw the raster; without this an SVG raises rather than going in as a picture no reader can show."
@@ -831,11 +831,11 @@
         },
         {
             "name": "markdown-office/markdown-word",
-            "version": "0.5.0",
+            "version": "0.6.0",
             "dist": {
                 "type": "path",
                 "url": "../markdown-word",
-                "reference": "4ac66c439f21d403c477fa898e7b74c64791e268"
+                "reference": "5810312c862aff898447f3a50350d9f2688aba07"
             },
             "require": {
                 "cweagans/composer-patches": "^2.0",
@@ -843,14 +843,14 @@
                 "ext-gd": "*",
                 "ext-mbstring": "*",
                 "ext-zip": "*",
-                "league/commonmark": "^2.10",
-                "markdown-office/commonmark-generic-directives": "^0.4.0",
+                "league/commonmark": "^2.10.15",
+                "markdown-office/commonmark-generic-directives": "^0.4.0 || ^0.5.0",
                 "php": "^8.2",
                 "phpoffice/phpword": "~1.4.0",
                 "symfony/yaml": "^7.4 || ^8.1"
             },
             "require-dev": {
-                "pestphp/pest": "^5.0"
+                "pestphp/pest": "^5.4.0"
             },
             "suggest": {
                 "ext-imagick": "Embeds SVG as a vector. Word holds an SVG only beside a raster of it, so something has to draw the raster; without this an SVG raises instead of going in."

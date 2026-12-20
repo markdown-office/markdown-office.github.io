@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use Composer\InstalledVersions;
-use MarkdownOffice\CommonMark\Directive\Directive\DirectiveSyntax;
 use MarkdownOffice\Documentation\Tests\Support\Deck;
 use MarkdownOffice\Documentation\Tests\Support\Document;
 use MarkdownOffice\Documentation\Tests\Support\Theme;
@@ -18,7 +16,7 @@ use MarkdownOffice\Documentation\Tests\Support\Site;
  * behave that way.
  */
 
-it('preserves Word prose and checks how the installed parser handles bare names in slides', function () {
+it('preserves bare names in Word and slides and keeps the Word table of contents', function () {
     says(Site::GENERAL_DIRECTIVES, 'inline directives require brackets');
     says(Site::GENERAL_DIRECTIVES, 'Word still accepts `::toc` on its own line');
 
@@ -29,15 +27,6 @@ it('preserves Word prose and checks how the installed parser handles bare names 
     $body = Document::body("::toc\n\n" . $markdown);
     expect($body)->toContain(' TOC ')
         ->and(strip_tags($body))->toContain($prose);
-
-    // A path install can still carry the 0.4 pin while loading newer sibling code.
-    $version = InstalledVersions::getVersion('markdown-office/commonmark-generic-directives');
-    if (version_compare($version, '0.5.0', '<') && preg_match(DirectiveSyntax::INLINE_PATTERN, ':D') === 1) {
-        says(Site::GENERAL_DIRECTIVES, 'Presentation can reject `:D` as an unknown style');
-        expect(Deck::refusal($markdown))->toContain('the text style ":D"');
-
-        return;
-    }
 
     expect(Deck::slide($markdown))->toContain($prose);
 });
