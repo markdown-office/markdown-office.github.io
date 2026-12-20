@@ -33,8 +33,9 @@ winget install markdown-office.mdoffice
 {% endtab %}
 {% tab "Linux" %}
 ```bash
-curl -L -o mdoffice https://github.com/markdown-office/mdoffice/releases/latest/download/mdoffice-0.2.2-linux-x86_64
-chmod +x mdoffice
+curl -fL -o mdoffice https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0-linux-x86_64 &&
+  chmod +x mdoffice &&
+  ./mdoffice --version
 ```
 {% endtab %}
 {% tab "PHP" %}

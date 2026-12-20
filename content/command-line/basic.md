@@ -176,24 +176,24 @@ file itself says nothing about it.
 
 ## `--version`, and which library produced the document
 
-An installed copy answers with its own version and the two libraries it holds:
+Run `mdoffice --version` to see the CLI, both converters and the directives parser.
+The standalone 0.3.0 release reports these versions.
 
 ```bash
 $ mdoffice --version
-mdoffice 0.2.2
-  markdown-office/markdown-word            v0.5.0
-  markdown-office/markdown-presentation    v0.5.1
+mdoffice 0.3.0
+  markdown-office/markdown-word            v0.6.0
+  markdown-office/markdown-presentation    v0.6.0
+  markdown-office/commonmark-generic-directives v0.5.0
 ```
 
-The tool versions itself separately from the libraries it holds, because it is neither of them: a
-CLI-only change is a reason to release, and one version across three repositories would mean a
-Word-only fix forcing a presentation release. The libraries are read from the install rather
-than declared, so a `--version` and the files beside it cannot disagree — and a checkout
-answers with the branch it resolved rather than with a release, because that is what it holds.
+The CLI reads the library versions from the installation. A Composer project can
+resolve newer compatible versions, and a development checkout can report a branch.
+Include the full output when reporting a conversion problem.
 
-`mdoffice word --version` reports the Word half alone, on one line:
+`mdoffice word --version` reports the Word converter alone.
 
 ```bash
 $ mdoffice word --version
-mdoffice word v0.5.0
+mdoffice word v0.6.0
 ```

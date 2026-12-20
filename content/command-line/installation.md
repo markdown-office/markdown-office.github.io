@@ -26,8 +26,9 @@ winget install markdown-office.mdoffice
 {% endtab %}
 {% tab "Linux" %}
 ```bash
-curl -L -o mdoffice https://github.com/markdown-office/mdoffice/releases/latest/download/mdoffice-0.2.2-linux-x86_64
-chmod +x mdoffice
+curl -fL -o mdoffice https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0-linux-x86_64 &&
+  chmod +x mdoffice &&
+  ./mdoffice --version
 ```
 {% endtab %}
 {% tab "PHP" %}
@@ -37,13 +38,14 @@ composer require markdown-office/mdoffice
 {% endtab %}
 {% endtabs %}
 
-On ARM, the Linux asset is `mdoffice-0.2.2-linux-aarch64`.
+On ARM, the Linux asset is `mdoffice-0.3.0-linux-aarch64`.
 
-**The release is out**, and the executables and the archive are on [the releases
-page](https://github.com/markdown-office/mdoffice/releases) with the checksum of
-each beside them in `SHA256SUMS`. The package is on Packagist, the Homebrew
-formula is in the tap, and the `winget` manifest is with `winget` for its review —
-so a package manager may not have it yet, and a download always does.
+[Download mdoffice 0.3.0](https://github.com/markdown-office/mdoffice/releases/tag/v0.3.0)
+for any of the five platforms, or use the PHAR with PHP. The release includes
+`SHA256SUMS` for all six downloads. Homebrew and WinGet update after review.
+For Homebrew or WinGet, run `mdoffice --version`. For a downloaded executable,
+use `./mdoffice --version` in the download directory. For the archive, use
+`php mdoffice.phar --version`. In a Composer project, use `vendor/bin/mdoffice --version`.
 
 A clone works too, and always will. The three repositories have to be side by
 side, because the manifest resolves the other two by directory:
@@ -61,8 +63,7 @@ php bin/mdoffice word README.md
 
 ### The executables
 
-Every release carries one file per platform, with no PHP and no extensions in it and
-nothing to install:
+Each executable includes PHP and the extensions it needs.
 
 | | |
 | --- | --- |
@@ -84,8 +85,9 @@ signature is an ad-hoc one and the binary is not notarised. Fetching the file wi
 `curl` does not set the flag:
 
 ```bash
-curl -L -o mdoffice https://github.com/markdown-office/mdoffice/releases/latest/download/mdoffice-0.2.2-macos-arm64
-chmod +x mdoffice
+curl -fL -o mdoffice https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0-macos-arm64 &&
+  chmod +x mdoffice &&
+  ./mdoffice --version
 ```
 
 If the dialog appears on a file that was fetched some other way, the flag comes off
@@ -95,9 +97,9 @@ like this, and the program runs:
 xattr -d com.apple.quarantine mdoffice
 ```
 
-The macOS executables are signed with an ad-hoc signature, which is not a developer
-certificate and not notarised. It is what an arm64 Mac needs — an unsigned arm64
-binary is killed by the kernel — and nothing more.
+The release workflow verifies the ad-hoc signature on the Mac interpreter
+before appending the PHAR. The resulting executable is not notarised.
+Use the release’s `SHA256SUMS` to verify the complete download.
 
 ### The archive
 
@@ -105,8 +107,9 @@ The same program as a PHAR, for a machine that has PHP and would rather not down
 a second copy of it:
 
 ```bash
-curl -L -o mdoffice.phar https://github.com/markdown-office/mdoffice/releases/latest/download/mdoffice-0.2.2.phar
-php mdoffice.phar word notes.md
+curl -fL -o mdoffice.phar https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0.phar &&
+  php mdoffice.phar --version &&
+  php mdoffice.phar word notes.md
 ```
 
 The archive carries both converter libraries inside it. It needs PHP 8.2 or newer with
@@ -126,7 +129,7 @@ which Composer only runs when the project allows it:
 ```json
 {
     "require": {
-        "markdown-office/mdoffice": "^0.2"
+        "markdown-office/mdoffice": "^0.3"
     },
     "config": {
         "allow-plugins": {
@@ -136,12 +139,9 @@ which Composer only runs when the project allows it:
 }
 ```
 
-Without that line the install stops with Composer's own message naming the plugin. Nothing
-else has to be relaxed: the package carries the stability it needs itself,
-and every dependency it resolves to is a stable release.
-
-The `path` repositories the manifest carries are for development, and a consumer never
-sees them: Composer reads `repositories` from the root package only.
+A non-interactive install stops if the plugin has no entry in `allow-plugins`.
+All dependencies resolve with Composer’s default stability settings. Composer
+uses Packagist for the converters when you install the CLI in your own project.
 
 ### Homebrew
 
@@ -150,14 +150,11 @@ and it writes the formula from the release: the URL of the asset and the checksu
 file it downloads. It installs the binary for the machine it is on: Apple silicon or
 Intel, x86-64 or ARM.
 
-**The formula is in the tap.** It is written from the release by the tap's own
-workflow and merged by a person, so a release that is newer than the last merge
-is a day or so behind. The download above does not wait for anybody.
+The tap publishes each update when the formula pull request is merged.
 
-### winget
+### WinGet
 
-The manifest is written from the release rather than by hand, so it carries the
-checksum of the file it names. It is written against
-[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs), and `winget`
-reviews it before it lands, which takes a few days. The download above does not
-wait for that either.
+The [WinGet package](https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/markdown-office/mdoffice)
+installs the Windows x64 executable. Microsoft reviews the manifest for each release.
+While an update is under review, you can get the new executable from the
+[release page](https://github.com/markdown-office/mdoffice/releases/tag/v0.3.0).
