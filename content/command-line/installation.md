@@ -26,8 +26,9 @@ winget install markdown-office.mdoffice
 {% endtab %}
 {% tab "Linux" %}
 ```bash
-curl -fL -o mdoffice https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0-linux-x86_64
-chmod +x mdoffice
+curl -fL -o mdoffice https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0-linux-x86_64 &&
+  chmod +x mdoffice &&
+  ./mdoffice --version
 ```
 {% endtab %}
 {% tab "PHP" %}
@@ -42,7 +43,9 @@ On ARM, the Linux asset is `mdoffice-0.3.0-linux-aarch64`.
 [Download mdoffice 0.3.0](https://github.com/markdown-office/mdoffice/releases/tag/v0.3.0)
 for any of the five platforms, or use the PHAR with PHP. The release includes
 `SHA256SUMS` for all six downloads. Homebrew and WinGet update after review.
-Run `mdoffice --version` to see which version you installed.
+For Homebrew or WinGet, run `mdoffice --version`. For a downloaded executable,
+use `./mdoffice --version` in the download directory. For the archive, use
+`php mdoffice.phar --version`. In a Composer project, use `vendor/bin/mdoffice --version`.
 
 A clone works too, and always will. The three repositories have to be side by
 side, because the manifest resolves the other two by directory:
@@ -82,8 +85,9 @@ signature is an ad-hoc one and the binary is not notarised. Fetching the file wi
 `curl` does not set the flag:
 
 ```bash
-curl -fL -o mdoffice https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0-macos-arm64
-chmod +x mdoffice
+curl -fL -o mdoffice https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0-macos-arm64 &&
+  chmod +x mdoffice &&
+  ./mdoffice --version
 ```
 
 If the dialog appears on a file that was fetched some other way, the flag comes off
@@ -103,8 +107,9 @@ The same program as a PHAR, for a machine that has PHP and would rather not down
 a second copy of it:
 
 ```bash
-curl -fL -o mdoffice.phar https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0.phar
-php mdoffice.phar word notes.md
+curl -fL -o mdoffice.phar https://github.com/markdown-office/mdoffice/releases/download/v0.3.0/mdoffice-0.3.0.phar &&
+  php mdoffice.phar --version &&
+  php mdoffice.phar word notes.md
 ```
 
 The archive carries both converter libraries inside it. It needs PHP 8.2 or newer with
